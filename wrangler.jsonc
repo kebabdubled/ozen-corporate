@@ -1,0 +1,6 @@
+{
+  // Mise en ligne automatique : Cloudflare publie le dossier "site" à chaque envoi sur la branche main.
+  "name": "muddy-smoke-03a1",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" }
+}
