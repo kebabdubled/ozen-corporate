@@ -520,3 +520,9 @@ body:is([data-chapter="2"], [data-chapter="3"], [data-chapter="4"]) .film__stage
 /* tablette : le logo ramène déjà à l'accueil, la place manque pour sept liens */
 @media (max-width: 1000px) { .hdr__nav .lnk[href="#film"] { display: none; } }
 @media (min-width: 691px) and (max-width: 900px) { .hdr__nav .lnk[href="#methode"] { display: none; } }
+
+/* — Questions : poser la question à l'IA — */
+.qa__a button.chip { width: auto; display: inline-flex; justify-content: flex-start; gap: 10px; height: 44px; margin: 0 1px 28px; padding: 0 16px; font-size: 15px; font-weight: 560; color: var(--tx); }
+.qa__a button.chip:hover { box-shadow: inset 0 0 0 1px var(--ac); } .qa__ia i { width: 8px; height: 8px; border-radius: 50%; background: var(--ac); flex: none; }
+.qa__a .p { padding-bottom: 18px; } .chip:disabled, .faq__ia:disabled { opacity: .5; }
+.qa__a > div { visibility: hidden; transition: visibility 0s .6s; } .qa[data-open] .qa__a > div { visibility: visible; transition-delay: 0s; }

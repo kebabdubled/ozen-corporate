@@ -83,6 +83,11 @@
 
   go.addEventListener('click', () => (go.textContent === 'Terminer' ? finir('fin') : lancer()));
   micro.addEventListener('click', () => { if (!conv) return; coupe = !coupe; conv.setMicMuted(coupe); micro.setAttribute('aria-pressed', String(coupe)); micro.textContent = coupe ? 'Rallumer mon micro' : 'Couper mon micro'; if (!parle) ecrire(statut, coupe ? 'Votre micro est coupé' : 'Je vous écoute'); });
-  questions.forEach((b) => b.addEventListener('click', () => { if (conv) demander(b.dataset.agentQ); else lancer(b.dataset.agentQ); if (matchMedia('(max-width: 980px)').matches) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }));
+  questions.forEach((b) => b.addEventListener('click', () => {
+    const q = b.dataset.agentQ; // vide : ouvre la conversation sans question
+    if (!conv) lancer(q); else if (q) demander(q);
+    if (b.closest('#agent-ia') && !matchMedia('(max-width: 980px)').matches) return;
+    p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); go.focus({ preventScroll: true });
+  }));
   addEventListener('pagehide', () => { if (conv) finir('fin'); });
 })();
